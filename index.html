@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ishtiaq Ahmad – Medical & Technical Writer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --bg-alt: #ffffff;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border-subtle: #e5e7eb;
+      --chip-bg: #eef2ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    header {
+      padding: 2.75rem 1.25rem 2.5rem;
+      border-radius: 1.5rem;
+      background: radial-gradient(circle at top left, #eff6ff, #f9fafb);
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3vw, 2.6rem);
+      margin: 0 0 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      max-width: 32rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: #3730a3;
+      border: 1px solid #e0e7ff;
+    }
+
+    .hero-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 1.5rem;
+    }
+
+    .hero-meta strong {
+      color: var(--text-main);
+    }
+
+    .hero-contact {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-contact a {
+      font-size: 0.9rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+    }
+
+    .hero-right {
+      justify-self: end;
+    }
+
+    .hero-panel {
+      background: rgba(255,255,255,0.8);
+      border-radius: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-panel h2 {
+      margin-top: 0;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-panel ul {
+      margin: 0.5rem 0 0;
+      padding-left: 1.1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    main {
+      margin-top: 2.5rem;
+    }
+
+    .section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .section-kicker {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+    }
+
+    .section-description {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 40rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-alt);
+      border-radius: 1.1rem;
+      padding: 1.25rem 1.3rem 1.3rem;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+    }
+
+    .project-type {
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #1d4ed8;
+      font-weight: 500;
+    }
+
+    .project-title {
+      font-size: 1.02rem;
+      margin: 0.15rem 0 0.35rem;
+      font-weight: 600;
+    }
+
+    .project-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 0.65rem;
+    }
+
+    .project-list {
+      list-style: disc;
+      padding-left: 1.1rem;
+      margin: 0 0 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .project-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .project-footer a {
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .skill-pill {
+      font-size: 0.82rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <p class="section-kicker">Portfolio</p>
+        <h1 class="hero-title">Ishtiaq Ahmad</h1>
+        <p class="hero-subtitle">
+          Medical and technical writer focused on digital health, SaMD, IFUs and workflow documentation.
+          I bridge clinicians, IT and marketing so teams can ship safe products with clear documentation.
+        </p>
+
+        <div class="hero-tags">
+          <span class="tag">Instructions for Use</span>
+          <span class="tag">SaMD & ISO 14971</span>
+          <span class="tag">Clinical workflow docs</span>
+          <span class="tag">Medical marketing copy</span>
+          <span class="tag">Process & IT system overviews</span>
+        </div>
+
+        <div class="hero-meta">
+          <div><strong>Location:</strong> Germany</div>
+          <div><strong>Languages:</strong> English, German (B1)</div>
+        </div>
+
+        <div class="hero-contact">
+          <a href="mailto:youremail@example.com">Email</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+          <!-- Add GitHub or personal links here -->
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-panel">
+          <h2>What I help with</h2>
+          <ul>
+            <li>Turn complex devices and software into clear IFUs and quick start guides.</li>
+            <li>Build SaMD style documentation sets that reflect real clinical workflows.</li>
+            <li>Write marketing and launch content that stays aligned with regulatory reality.</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Skills -->
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Profile</div>
+            <h2 class="section-title">Skills and focus areas</h2>
+          </div>
+        </div>
+        <p class="section-description">
+          My work sits between clinical teams, IT and product. I map real world workflows, risk controls and system behaviour,
+          then translate them into documentation sets that are usable at the bedside and defensible in audits.
+        </p>
+        <div class="skills-wrap">
+          <span class="skill-pill">IFUs for devices and software</span>
+          <span class="skill-pill">ISO 14971 style risk files</span>
+          <span class="skill-pill">System and data flow documentation</span>
+          <span class="skill-pill">Test cases and V&amp;V summaries</span>
+          <span class="skill-pill">Marketing one pagers and brochures</span>
+          <span class="skill-pill">Digital ads and onboarding guides</span>
+          <span class="skill-pill">Stakeholder interviews and workflow mapping</span>
+        </div>
+      </section>
+
+      <!-- Medical & SaMD Documentation -->
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Selected work</div>
+            <h2 class="section-title">Medical and SaMD documentation</h2>
+          </div>
+          <p class="section-description">
+            Instructions for Use, risk management and workflow documentation for clinical software and drug products.
+            All samples are anonymised and based on real world projects.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>IFU</span>
+              <span class="project-type">Acute stroke workflow</span>
+            </div>
+            <h3 class="project-title">Stroke Documentation Module IFU (SAP + Join app)</h3>
+            <p class="project-text">
+              User facing Instructions for Use for a stroke documentation module that links SAP with a mobile app.
+              Covers intended purpose, users, system behaviour and detailed step by step instructions for bedside timestamps.
+            </p>
+            <ul class="project-list">
+              <li>Structured the IFU around purpose, users, system description and operating steps.</li>
+              <li>Documented every clinical timestamp from first assessment to ICU admission.</li>
+              <li>Wrote warnings, limitations and fallback paths when the app is not available.</li>
+            </ul>
+            <div class="project-footer">
+              <span>SaMD, hospital IT, PDF IFU</span>
+              <!-- Replace # with your hosted sample link -->
+              <a href="#" target="_blank" rel="noreferrer">View sample (PDF)</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>Risk file &amp; SRS</span>
+              <span class="project-type">Stroke communication system</span>
+            </div>
+            <h3 class="project-title">Join stroke communication – risk management and requirements</h3>
+            <p class="project-text">
+              Consolidated technical documentation set for a stroke communication system, aligned with MDR thinking and ISO 14971.
+            </p>
+            <ul class="project-list">
+              <li>Defined intended use, users and clinical workflow for mobile stroke communication.</li>
+              <li>Captured user needs, hazards, OS and disturbance factor risks with matching controls.</li>
+              <li>Drafted key system requirements and summarised device testing and traceability.</li>
+            </ul>
+            <div class="project-footer">
+              <span>ISO 14971, IEC 62304 style</span>
+              <a href="#" target="_blank" rel="noreferrer">View sample (PDF)</a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>IFU</span>
+              <span class="project-type">Oncology, intraperitoneal therapy</span>
+            </div>
+            <h3 class="project-title">Intraperitoneal oncology product – application IFU</h3>
+            <p class="project-text">
+              Sample IFU for an intraperitoneal oncology therapy covering preparation, dosing and stepwise application with troubleshooting.
+            </p>
+            <ul class="project-list">
+              <li>Structured content into materials, preparation, measures before and after infusion.</li>
+              <li>Translated protocol style content into nurse friendly procedural steps.</li>
+              <li>Described actions in special situations such as extravasation or shortened infusion times.</li>
+            </ul>
+            <div class="project-footer">
+              <span>Drug IFU, nurse workflow</span>
+              <a href="#" target="_blank" rel="noreferrer">View sample (PDF)</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Systems, workflows and tech docs -->
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Selected work</div>
+            <h2 class="section-title">Systems and workflow documentation</h2>
+          </div>
+          <p class="section-description">
+            Documentation that explains how connected systems behave, how data flows and how users should trigger workflows.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 4 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>Interaction doc</span>
+              <span class="project-type">Clinical workflow buttons</span>
+            </div>
+            <h3 class="project-title">Interaction documentation for external and internal workflow buttons</h3>
+            <p class="project-text">
+              Describes how two clinical systems interact when users trigger stroke workflow buttons, including dependencies, user guidelines and test scenarios.
+            </p>
+            <ul class="project-list">
+              <li>Mapped step sequences between two apps for external and internal paths.</li>
+              <li>Documented timestamp creation, error handling and user guidance.</li>
+              <li>Defined test cases to verify correct case creation and data transfer.</li>
+            </ul>
+            <div class="project-footer">
+              <span>Workflow integration</span>
+              <a href="#" target="_blank" rel="noreferrer">View sample (PDF)</a>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>System overview</span>
+              <span class="project-type">Radiology image access</span>
+            </div>
+            <h3 class="project-title">System documentation – workflow integration and data management</h3>
+            <p class="project-text">
+              Overview of an anonymised hospital IT landscape for radiology image access and workflow automation, including diagrams and data retention tables.
+            </p>
+            <ul class="project-list">
+              <li>Summarised architecture, interfaces and responsibilities for each component.</li>
+              <li>Described data flows from imaging and cloud back into the hospital information system.</li>
+              <li>Captured storage, encryption, retention and backup rules for audits.</li>
+            </ul>
+            <div class="project-footer">
+              <span>IT, data protection</span>
+              <a href="#" target="_blank" rel="noreferrer">View sample (PDF)</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Marketing & launch content -->
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Selected work</div>
+            <h2 class="section-title">Marketing and launch content</h2>
+          </div>
+          <p class="section-description">
+            Clear, clinician friendly materials that translate complex offerings into simple value stories for decision makers.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 6 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>One pager</span>
+              <span class="project-type">Genomics</span>
+            </div>
+            <h3 class="project-title">Whole genome sequencing – product one pager</h3>
+            <p class="project-text">
+              A brochure for a fictional genomics company that positions whole genome sequencing as an accessible tool
+              for personalised care and precision medicine.
+            </p>
+            <ul class="project-list">
+              <li>Explained advantages for clinicians in plain language.</li>
+              <li>Outlined sample types, turnaround times and supported indications.</li>
+              <li>Balanced clinical benefits with realistic operational claims.</li>
+            </ul>
+            <div class="project-footer">
+              <span>Genomics marketing</span>
+              <a href="#" target="_blank" rel="noreferrer">View image</a>
+            </div>
+          </article>
+
+          <!-- Project 7 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>Product copy</span>
+              <span class="project-type">Dental 3D printing</span>
+            </div>
+            <h3 class="project-title">Dental printing portfolio – Desk MC, 3Demax, Lab5</h3>
+            <p class="project-text">
+              Copy set that links dental printing hardware specs to daily clinical use cases and scale paths for practices and labs.
+            </p>
+            <ul class="project-list">
+              <li>Framed device specs around routine indications and assistant workflows.</li>
+              <li>Highlighted validated processes, traceability and compliance benefits.</li>
+              <li>Answered typical dentist questions about speed, reliability and maintenance.</li>
+            </ul>
+            <div class="project-footer">
+              <span>Medical device marketing</span>
+              <a href="#" target="_blank" rel="noreferrer">View sample (PDF)</a>
+            </div>
+          </article>
+
+          <!-- Project 8 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>How to guide</span>
+              <span class="project-type">Digital ads</span>
+            </div>
+            <h3 class="project-title">Google Ads build guide</h3>
+            <p class="project-text">
+              A step by step build guide for performance marketers. From account setup through campaign structure, tracking,
+              QA and post launch checks.
+            </p>
+            <ul class="project-list">
+              <li>Clarified objectives, campaign types and tracking needs for non experts.</li>
+              <li>Described pre flight and post flight QA steps with checklists.</li>
+              <li>Showed how to link Google Ads with other products and keep roles and billing safe.</li>
+            </ul>
+            <div class="project-footer">
+              <span>Ad tech, onboarding</span>
+              <a href="#" target="_blank" rel="noreferrer">View sample (PDF)</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>All samples are anonymised and based on real world work. Full versions are available on request.</span>
+      <span>© <span id="year"></span> Ishtiaq Ahmad</span>
+    </footer>
+  </div>
+
+  <script>
+    // Simple current year for footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
